@@ -1,0 +1,22 @@
+# Kommande rapporter och stämmor: ett datum per rad.   ÅÅÅÅ-MM-DD | namn | händelse
+# Ett ? sist på raden betyder att datumet inte är bekräftat av bolaget själv.
+# Fyll på när bolagen publicerar nya datum (oftast i varje rapport, under "Finansiell kalender").
+# Mejlet varnar för innehav som saknar ett kommande datum här.
+
+2027-01-22 | Investor | Bokslutskommuniké 2026 ?
+2027-01-26 | EQT | Bokslutskommuniké 2026
+2027-01-27 | Volvo B | Bokslutskommuniké 2026 ?
+2027-01-27 | SEB | Bokslutskommuniké 2026 ?
+2027-01-28 | Axfood | Bokslutskommuniké 2026
+2027-02-03 | Handelsbanken | Bokslutskommuniké 2026 ?
+2027-02-03 | Cloetta | Bokslutskommuniké 2026 ?
+2027-03-16 | Axfood | Årsstämma
+2027-04-12 | Cloetta | Årsstämma ?
+2027-04-21 | Axfood | Delårsrapport Q1
+2027-04-28 | Cloetta | Delårsrapport Q1 ?
+2027-07-14 | Cloetta | Delårsrapport Q2 ?
+2027-07-15 | Axfood | Delårsrapport Q2
+2027-10-27 | Cloetta | Delårsrapport Q3 ?
+2027-10-28 | Axfood | Delårsrapport Q3
+
+# Lundberg: datum för bokslutskommunikén 2026 hittades inte. Lägg in det när det finns.

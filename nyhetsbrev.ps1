@@ -307,7 +307,9 @@ try {
     foreach ($r in $medNyheter) {
         $id = "b$([array]::IndexOf($resultat, $r))"
         [void]$sb.Append("<tr><td id=""$id"" style=""background:#ffffff;padding:26px 32px 6px 32px"">")
-        [void]$sb.Append("<div style=""border-left:4px solid #1b6ca8;padding-left:12px;margin-bottom:14px""><span style=""font-size:20px;font-weight:700;color:#0b2545"">$(Html $r.Namn)</span> <span style=""font-size:12px;color:#8a97a8;margin-left:6px"">$($r.Grupp) · $($r.Artiklar.Count) nyheter</span></div>")
+        $etikettHtml = ''
+        if ($kursDel -and $kursDel.Etiketter[$r.Namn]) { $etikettHtml = "<div style=""font-size:12px;color:#6b7a8f;margin-top:3px"">$($kursDel.Etiketter[$r.Namn])</div>" }
+        [void]$sb.Append("<div style=""border-left:4px solid #1b6ca8;padding-left:12px;margin-bottom:14px""><span style=""font-size:20px;font-weight:700;color:#0b2545"">$(Html $r.Namn)</span> <span style=""font-size:12px;color:#8a97a8;margin-left:6px"">$($r.Grupp) · $($r.Artiklar.Count) nyheter</span>$etikettHtml</div>")
         foreach ($a in $r.Artiklar) {
             $meta = $a.Tid.ToString('d MMM HH:mm', $sv)
             if ($a.Kalla) { $meta = "$($a.Kalla) · $meta" }
@@ -366,6 +368,7 @@ try {
         $anvandare = $inst.avsandare
         $losenord = $env:GMAIL_APPLOSENORD -replace '\s', ''
     } else {
+        if ($env:GITHUB_ACTIONS) { throw 'Hemligheten GMAIL_APPLOSENORD saknas eller är tom i GitHub (Settings > Secrets and variables > Actions > Repository secrets).' }
         if (-not (Test-Path $inloggningFil)) { throw 'Inget lösenord sparat. Kör installera.ps1 först.' }
         $cred = Import-Clixml $inloggningFil
         $anvandare = $cred.UserName

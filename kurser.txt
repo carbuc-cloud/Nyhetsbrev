@@ -1,0 +1,20 @@
+# Kurser för dina innehav: ett per rad.   namn | källa | kod
+#   källa yahoo        = aktie, kod är symbolen hos Yahoo Finance (svenska aktier slutar på .ST)
+#   källa avanza-fond  = fond, kod är siffrorna i fondens adress på avanza.se
+#                        (t.ex. avanza.se/fonder/om-fonden.html/878733/avanza-global)
+# Namnet ska vara samma som i innehav.txt.
+
+# Aktier (antagande: B-aktier för Investor, Lundberg, Cloetta och Volvo, A-aktier för Handelsbanken och SEB)
+Investor | yahoo | INVE-B.ST
+Lundberg | yahoo | LUND-B.ST
+Cloetta | yahoo | CLA-B.ST
+Volvo B | yahoo | VOLV-B.ST
+EQT | yahoo | EQT.ST
+Axfood | yahoo | AXFO.ST
+Handelsbanken | yahoo | SHB-A.ST
+SEB | yahoo | SEB-A.ST
+
+# Fonder
+Avanza Global | avanza-fond | 878733
+Avanza Zero | avanza-fond | 41567
+Avanza Europa | avanza-fond | 1041067
