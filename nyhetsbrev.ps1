@@ -111,6 +111,21 @@ function Hamta-Flode([System.Net.WebClient]$wc, [string]$url) {
     }
 }
 
+# Gissar språket från texten (när sidan inte själv anger språk). Sant = annat språk än sv/en/da/no.
+function Ar-FelSprak([string]$text) {
+    if (-not $text) { return $false }
+    $bokstaver = ([regex]::Matches($text, '\p{L}')).Count
+    if ($bokstaver -lt 20) { return $false }
+    $ickeLatin = ([regex]::Matches($text, '[\p{IsCyrillic}\p{IsGreek}\p{IsArabic}\p{IsHebrew}\p{IsCJKUnifiedIdeographs}\p{IsHiragana}\p{IsKatakana}\p{IsHangulSyllables}\p{IsThai}\p{IsDevanagari}]')).Count
+    if ($ickeLatin / $bokstaver -gt 0.2) { return $true }
+    $ord = @([regex]::Matches($text.ToLower(), '\p{L}+') | ForEach-Object { $_.Value })
+    $ok = @('och','att','det','som','för','med','på','är','av','till','inte','har','ett','om','den','från','efter','också','sig','vid','under','mot','nya','the','and','of','to','in','for','is','on','with','as','by','at','from','its','has','after','says','shares','was','are','will','og','er','til','af','ikke','fra','ble','skal','også','efter','etter','mod','mot')
+    $annat = @('der','die','und','das','mit','für','ist','auf','nicht','ein','eine','sich','auch','le','la','les','des','et','est','une','du','pour','dans','sur','qui','el','los','las','del','y','que','por','con','una','il','di','che','della','per','het','een','van','voor','niet','zijn','się','nie','jest','oraz','dla','że','ja','ei','ovat','että','não','uma','do','da','em','para')
+    $poangOk = @($ord | Where-Object { $ok -contains $_ }).Count
+    $poangAnnat = @($ord | Where-Object { $annat -contains $_ }).Count
+    return ($poangAnnat -ge 2 -and $poangAnnat -gt $poangOk)
+}
+
 function Ar-Utesluten([string]$text, $uteslut) {
     foreach ($u in $uteslut) {
         if ($u -and $text.IndexOf($u, [StringComparison]::OrdinalIgnoreCase) -ge 0) { return $true }
@@ -247,6 +262,7 @@ try {
             $a | Add-Member -NotePropertyName Text -NotePropertyValue $text
             $a | Add-Member -NotePropertyName Bild -NotePropertyValue $bild
             if (Ar-Utesluten "$ingress $text" $b.Uteslut) { continue }
+            if (Ar-FelSprak "$($a.Rubrik) $ingress $(if ($text.Length -gt 600) { $text.Substring(0, 600) } else { $text })") { continue }
             $behall += $a
         }
         $artiklar = $behall
