@@ -1,0 +1,22 @@
+# Dina innehav: skriv ett bolag per rad.
+# Rader som börjar med # ignoreras.
+#
+# Enkelt:   Volvo
+#   (söker då på "Volvo" tillsammans med ord som aktie, vd, rapport, stock)
+# Med egen sökfras om namnet ger fel träffar, skriv namn | sökfras.
+# Ett minustecken utesluter ord, till exempel -"Volvo Cars".
+
+# Aktier
+Investor | "Investor AB" OR "Investors aktie" OR "Investor substansvärde" OR "Christian Cederholm"
+Lundberg | "Lundbergföretagen" OR "L E Lundbergföretagen"
+Cloetta | "Cloetta"
+Volvo B | "Volvo" (aktie OR aktien OR lastbil OR lastbilar OR "AB Volvo" OR "Volvo Group" OR vd OR rapport OR trucks) -"Volvo Cars" -"Volvo Car" -"Volvo Personvagnar" -"Volvo Personbilar" -"Volvo Car Group" -Polestar -Geely -XC90 -XC60 -XC40 -EX30 -EX90 -ES90 -"Håkan Samuelsson"
+EQT | "EQT" (aktie OR aktien OR förvärv OR fond OR buyout OR "private equity" OR vd OR rapport)
+Axfood | "Axfood"
+Handelsbanken | "Handelsbanken" (aktie OR aktien OR vd OR rapport OR kvartal OR utdelning OR "Michael Green")
+SEB | "SEB" (aktie OR aktien OR vd OR rapport OR kvartal OR utdelning) OR "Skandinaviska Enskilda Banken"
+
+# Fonder
+Avanza Global | "Avanza Global"
+Avanza Zero | "Avanza Zero"
+Avanza Europa | "Avanza Europa"

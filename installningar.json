@@ -1,0 +1,15 @@
+{
+  "mottagare": "ag.carbuc@gmail.com",
+  "avsandare": "ag.carbuc@gmail.com",
+  "smtpServer": "smtp.gmail.com",
+  "smtpPort": 587,
+  "sprak": [
+    "sv",
+    "en",
+    "da",
+    "no"
+  ],
+  "maxNyheterPerBolag": 5,
+  "timmarBakatForstaGangen": 12,
+  "maxTeckenPerNyhet": 1200
+}

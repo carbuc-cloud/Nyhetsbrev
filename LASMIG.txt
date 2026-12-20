@@ -1,0 +1,30 @@
+NYHETSBREVET I MOLNET (GITHUB ACTIONS)
+======================================
+
+Samma program och samma mejlformat som på datorn, men det körs på GitHubs
+servrar kl 08:00 och 20:00 svensk tid. Datorn kan vara avstängd. Gratis.
+
+ENGÅNGSINSTÄLLNING (ca 10 minuter)
+  1. Skapa ett gratis konto på https://github.com/signup
+  2. Skapa ett PRIVAT repository (förråd), t.ex. "nyhetsbrev":
+     https://github.com/new  >  välj "Private"  >  Create repository.
+  3. Ladda upp filerna i den här mappen ("uploading an existing file"),
+     inklusive mappen .github/workflows/nyhetsbrev.yml.
+  4. Lägg in Gmail-applösenordet som hemlighet:
+     Settings > Secrets and variables > Actions > New repository secret
+       Name:   GMAIL_APPLOSENORD
+       Secret: de 16 tecknen från https://myaccount.google.com/apppasswords
+     Lösenordet syns aldrig igen, inte ens för dig, och hamnar inte i filerna.
+  5. Testa: fliken Actions > Nyhetsbrev > Run workflow > timmar: 24 > Run.
+     Efter några minuter ska mejlet komma.
+  6. När molnet fungerar: stäng av datorns schema så du inte får dubbla mejl:
+       powershell -ExecutionPolicy Bypass -File .\installera.ps1 -Avinstallera
+
+ÄNDRA INNEHAV
+  Öppna innehav.txt på GitHub, klicka på pennan, ändra och "Commit changes".
+
+BRA ATT VETA
+  - GitHub kan ibland starta några minuter sent när det är mycket trafik.
+  - Misslyckas en körning får du ett mejl från GitHub om det.
+  - Filen senaste-korning.txt uppdateras automatiskt efter varje mejl,
+    så att nästa mejl bara tar med nya nyheter.

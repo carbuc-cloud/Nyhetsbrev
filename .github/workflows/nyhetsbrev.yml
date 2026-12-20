@@ -1,0 +1,78 @@
+# Skickar nyhetsbrevet kl 08:00 och 20:00 svensk tid, även när din dator är avstängd.
+# GitHub räknar i UTC, så vi startar både för vintertid och sommartid och låter
+# steget "Rätt klockslag?" avgöra. Jobbet väntar in exakt 08:00/20:00 innan det skickar.
+name: Nyhetsbrev
+
+on:
+  schedule:
+    - cron: '47 5,6 * * *'    # 06:47/07:47 vintertid, 07:47/08:47 sommartid
+    - cron: '47 17,18 * * *'  # 18:47/19:47 vintertid, 19:47/20:47 sommartid
+  workflow_dispatch:
+    inputs:
+      timmar:
+        description: 'Ta med nyheter från så här många timmar bakåt (0 = sedan förra mejlet)'
+        default: '0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nyhetsbrev
+  cancel-in-progress: false
+
+jobs:
+  skicka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Europe/Stockholm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rätt klockslag?
+        id: tid
+        shell: bash
+        run: |
+          kor=nej
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            kor=ja
+          else
+            H=$((10#$(date +%H))); M=$((10#$(date +%M))); S=$((10#$(date +%S)))
+            if { [ $H -eq 7 ] || [ $H -eq 19 ]; } && [ $M -ge 30 ]; then
+              vanta=$(( (60 - M) * 60 - S ))
+              echo "Klockan är $(date +%H:%M) i Stockholm. Väntar $vanta sekunder till hel timme."
+              sleep $vanta
+              kor=ja
+            elif [ $H -eq 8 ] || [ $H -eq 9 ] || [ $H -eq 20 ] || [ $H -eq 21 ]; then
+              kor=ja
+            fi
+            # Redan skickat de senaste 6 timmarna? Då är det här den extra (sommar/vinter) körningen.
+            if [ $kor = ja ] && [ -f senaste-korning.txt ]; then
+              senast=$(date -d "$(tr -d '\r\n\357\273\277' < senaste-korning.txt)" +%s 2>/dev/null || echo 0)
+              if [ $(( $(date +%s) - senast )) -lt 21600 ]; then kor=nej; fi
+            fi
+          fi
+          echo "Stockholmstid $(date '+%Y-%m-%d %H:%M'), skicka: $kor"
+          echo "kor=$kor" >> "$GITHUB_OUTPUT"
+
+      - name: Hämta nyheter och skicka mejl
+        if: steps.tid.outputs.kor == 'ja'
+        shell: pwsh
+        env:
+          GMAIL_APPLOSENORD: ${{ secrets.GMAIL_APPLOSENORD }}
+        run: |
+          $timmar = [int]('${{ github.event.inputs.timmar }}' -replace '[^0-9]', '0')
+          ./nyhetsbrev.ps1 -Timmar $timmar
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Kom ihåg när mejlet gick
+        if: steps.tid.outputs.kor == 'ja'
+        shell: bash
+        run: |
+          if [ -n "$(git status --porcelain senaste-korning.txt)" ]; then
+            git config user.name "nyhetsbrev"
+            git config user.email "nyhetsbrev@users.noreply.github.com"
+            git add senaste-korning.txt
+            git commit -m "Nyhetsbrev skickat $(date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
